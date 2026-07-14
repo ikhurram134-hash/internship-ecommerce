@@ -14,6 +14,7 @@ import ProductDetails from "./components/ProductDetails";
 import CartPage from "./components/CartPage";
 import AdminDashboard from "./components/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+import MeetingPage from "./components/MeetingPage";
 import AdminRoute from "./components/AdminRoute";
 // import Products from "./pages/Products";
 // import About from "./pages/About";
@@ -43,6 +44,16 @@ function App() {
       <CartPage />
 
     </ProtectedRoute>
+  }
+/>
+<Route
+  path="/meetings"
+  element={
+        <AdminRoute>
+
+      <MeetingPage />
+          </AdminRoute>
+
   }
 />
 <Route

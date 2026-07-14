@@ -29,6 +29,7 @@ function AuthModal({
 
   const [email, setEmail] =
     useState("");
+    const [name, setName] = useState("");
     const navigate = useNavigate();
 
   const [password, setPassword] =
@@ -59,16 +60,14 @@ function AuthModal({
 
       // SAVE USER ROLE
 
-      await setDoc(
-
-        doc(db, "users", user.uid),
-
-        {
-          email: user.email,
-
-          role: "user",
-        }
-      );
+     await setDoc(
+  doc(db, "users", user.uid),
+  {
+    name: name,
+    email: user.email,
+    role: "user",
+  }
+);
 
       alert("Signup Success");
 
@@ -169,6 +168,14 @@ function AuthModal({
               : handleSignup
           }
         >
+          {!isLogin && (
+  <input
+    type="text"
+    placeholder="Full Name"
+    value={name}
+    onChange={(e) => setName(e.target.value)}
+  />
+)}
 
           <input
             type="email"

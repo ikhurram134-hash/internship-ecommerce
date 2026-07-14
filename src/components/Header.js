@@ -256,15 +256,18 @@ import React, { useEffect, useState } from "react";
 import {
   Link
 } from "react-router-dom";
+import { auth } from "./FirebaseConfig";
 
 import {
   FaShoppingBag,
   FaSearch,
   FaBars,
   FaTimes,
+  FaCalendarAlt,
   FaShoppingCart
 } from "react-icons/fa";
-
+import AuthModal from "./AuthModal";
+import { Navigate,useNavigate } from "react-router-dom";
 import {
   collection,
   getDocs
@@ -276,9 +279,12 @@ function Header() {
 
   const [showSidebar, setShowSidebar] =
     useState(false);
-
+const [showAuth, setShowAuth] =
+  useState(false);
   const [categories, setCategories] =
     useState([]);
+    const navigate = useNavigate();
+
 
   const normalize = (str) =>
 
@@ -287,6 +293,29 @@ function Header() {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "");
+      const [cartCount, setCartCount] = useState(0);
+
+  const loadCartCount = () => {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const totalQty = cart.reduce(
+      (total, item) => total + item.qty,
+      0
+    );
+
+    setCartCount(totalQty);
+  };
+
+  useEffect(() => {
+    loadCartCount();
+
+    window.addEventListener("storage", loadCartCount);
+
+    return () => {
+      window.removeEventListener("storage", loadCartCount);
+    };
+  }, []);
+
 
   useEffect(() => {
 
@@ -356,12 +385,38 @@ function Header() {
 
           {/* MOBILE CART */}
 
-          <div className="mobile-cart">
+         <div className="header-icons">
+           <Link to="/meetings" className="header-icon">
+    <FaCalendarAlt />
+  </Link>
 
-            <FaShoppingCart />
+ <Link
+  to="#"
+  className="mobile-cart-link"
+  onClick={(e) => {
+    e.preventDefault();
 
-          </div>
+    if (!auth.currentUser) {
+      setShowAuth(true);
+      return;
+    }
 
+    navigate("/cart");
+  }}
+>
+  <FaShoppingCart />
+
+  {cartCount > 0 && (
+    <span className="cart-badge">{cartCount}</span>
+  )}
+</Link>
+<AuthModal
+
+  show={showAuth}
+
+  setShow={setShowAuth}
+/>
+      </div>
         </div>
 
         {/* SEARCH BAR */}

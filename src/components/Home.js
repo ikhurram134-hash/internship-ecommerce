@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "./FirebaseConfig";
+import { Link } from "react-router-dom";
 import AuthModal from "./AuthModal";
 
 function Home() {
@@ -21,6 +22,16 @@ const secondSection = featuredCategory[1];
 const firstProducts = firstSection
   ? products.filter((p) => p.categoryId === firstSection.categoryId)
   : [];
+  const normalize = (str) =>
+
+    str
+      ?.trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+  // FETCH CATEGORIES
+
 
 const secondProducts = secondSection
   ? products.filter((p) => p.categoryId === secondSection.categoryId)
@@ -303,23 +314,26 @@ setFeaturedCategory(featuredData);
      <div className="main-container">
 
   {/* LEFT BANNER */}
-  <div className="left-banner">
+  {/* LEFT BANNER */}
+<div className="left-banner">
 
-    <img
-      src={firstSection?.imageUrl}
-      alt="banner"
-    />
+  <img
+    src={firstSection?.imageUrl}
+    alt="banner"
+  />
 
-    <h2 className="featured-title">
-      {firstSection?.categoryName}
-    </h2>
+  <h2 className="featured-title">
+    {firstSection?.categoryName}
+  </h2>
 
-    <button className="shop-btn">
-      Source now
-    </button>
+  <Link
+  to={`/products/${normalize(firstSection?.categoryName)}`}
+    className="shop-btn"
+  >
+    Source now
+  </Link>
 
-
-  </div>
+</div>
    {/* MOBILE TITLE */}
   <div className="mobile-featured-title">
 
@@ -356,9 +370,12 @@ setFeaturedCategory(featuredData);
 
   <div className="mobile-shop-wrap">
 
-    <button className="mobile-shop-btn">
-      Source now
-    </button>
+    <Link
+    to={`/products/${normalize(firstSection?.categoryName)}`}
+    className="mobile-shop-btn"
+  >
+    Source now
+  </Link>
 
   </div>
 
@@ -369,23 +386,26 @@ setFeaturedCategory(featuredData);
 <div className="main-container">
 
   {/* LEFT BANNER */}
-  <div className="left-banner">
+  {/* LEFT BANNER */}
+<div className="left-banner">
 
-    <img
-      src={secondSection?.imageUrl}
-      alt="banner"
-    />
+  <img
+    src={firstSection?.imageUrl}
+    alt="banner"
+  />
 
-    <h2 className="featured-title">
-      {secondSection?.categoryName}
-    </h2>
+  <h2 className="featured-title">
+    {secondSection?.categoryName}
+  </h2>
 
-    <button className="shop-btn">
-      Source now
-    </button>
+  <Link
+  to={`/products/${normalize(secondSection?.categoryName)}`}
+    className="shop-btn"
+  >
+    Source now
+  </Link>
 
-  </div>
-
+</div>
  {/* MOBILE TITLE */}
   <div className="mobile-featured-title">
 
@@ -421,9 +441,12 @@ setFeaturedCategory(featuredData);
 
   <div className="mobile-shop-wrap">
 
-    <button className="mobile-shop-btn">
-      Source now
-    </button>
+    <Link
+    to={`/products/${normalize(secondSection?.categoryName)}`}
+    className="mobile-shop-btn"
+  >
+    Source now
+  </Link>
 
   </div>
 

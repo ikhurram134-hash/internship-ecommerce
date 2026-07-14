@@ -744,7 +744,8 @@ border-right: none;
   bottom: 20px;
   left: 20px;
   padding: 10px 15px;
-  background: white;
+  background: rgb(212, 212, 212);
+  border-radius: 10px;
   border: none;
   cursor: pointer;
 }
@@ -968,8 +969,10 @@ border-radius: 0;
     background:#fff;
 
     border-radius:6px;
+    color: black;
 
     cursor:pointer;
+    text-decoration: none;
   }
 
 } */
@@ -2246,22 +2249,43 @@ font-family: "Inter", sans-serif;
 
   color:#555;
 }
-.mobile-cart{
+.header-icons{
 
     display:flex;
 
     position:absolute;
+ display: flex;
+  align-items: center;
+    gap: 30px;
 
-    right:16px;
+    right:50px;
 
     top:16px;
 
-    font-size:22px;
+    font-size:30px;
 
     color:#333;
         margin-right: 79px;
 
   }
+   
+  
+  .mobile-cart-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    text-decoration: none;
+    top: 4px;
+  }
+  .mobile-cart-link svg {
+  font-size: 30px;
+  display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    text-decoration: none;
+}
 
 .mobile-menu-btn,
 .mobile-categories{
@@ -2296,29 +2320,55 @@ font-family: "Inter", sans-serif;
 
   /* TOP ROW */
 
-  .mobile-top-row{
-
-  width:100%;
-
-  display:flex;
-
-  align-items:center;
-
-  justify-content:space-between;
-
-  position:relative;
+  .mobile-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
 }
 
-  .mobile-left{
-
-  display:flex;
-
-  align-items:center;
-
-  gap:12px;
-
-  flex:1;
+.mobile-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
 }
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.logo span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.shop-icon {
+    margin-left: 0;
+  }
+
+  .header-icons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-right: 0;
+    flex-shrink: 0;
+  }
+
+  .header-icon,
+  .mobile-cart-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
 
   .mobile-menu-btn{
 
@@ -2335,33 +2385,36 @@ font-family: "Inter", sans-serif;
     color:#333;
   }
 
-  .mobile-cart{
-
-    display:flex;
-
-    align-items:center;
-
-  justify-content:center;
-
-  font-size:22px;
-
-  margin-left:auto;
-
-
-    color:#333;
-  }
-
-  .logo{
-
-  display:flex;
-
-  align-items:center;
-
-  gap:8px;
-
-  flex-shrink:0;
+  /* .logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
 }
 
+.logo span {
+  white-space: nowrap;
+}
+
+.mobile-cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+
+.mobile-cart-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #333;
+  text-decoration: none;
+}
+ */
 
   /* SEARCH */
 
@@ -3583,4 +3636,360 @@ min-height: 100px;
     width: 100%;
     max-width: 350px;
   }
+}
+/* ===== Page ===== */
+
+.meeting-page {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.meeting-page h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #1f2937;
+}
+
+/* ===== Form ===== */
+
+.meeting-form {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.meeting-form input,
+.meeting-form select,
+.meeting-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: 0.3s;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.meeting-form input:focus,
+.meeting-form select:focus,
+.meeting-form textarea:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 8px rgba(13, 110, 253, 0.2);
+}
+
+.meeting-form button {
+  grid-column: 1 / -1;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #0d6efd;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.meeting-form button:hover {
+  background: #0b5ed7;
+}
+
+/* ===== Meeting List ===== */
+
+.meeting-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* ===== Card ===== */
+
+.meeting-card {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.meeting-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.meeting-card h3 {
+  margin: 0 0 15px;
+  color: #0d6efd;
+}
+
+.meeting-card p {
+  margin: 8px 0;
+  color: #555;
+  font-size: 15px;
+}
+
+/* ===== Status ===== */
+
+.status {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.accepted {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.status.rejected {
+  background: #f8d7da;
+  color: #842029;
+}
+
+/* ===== Buttons ===== */
+
+.meeting-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.meeting-actions button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.meeting-actions button:first-child {
+  background: #198754;
+}
+
+.meeting-actions button:first-child:hover {
+  background: #157347;
+}
+
+.meeting-actions button:last-child {
+  background: #dc3545;
+}
+
+.meeting-actions button:last-child:hover {
+  background: #bb2d3b;
+}
+
+/* ===== Responsive ===== */
+
+
+.schedule-heading{
+  margin-top:40px;
+  margin-bottom:20px;
+  font-size:28px;
+  font-weight:600;
+  color:#1f2937;
+}
+
+.calendar-container{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+/* ===========================
+   Tablets (992px and below)
+=========================== */
+
+@media (max-width: 992px) {
+
+  .meeting-page{
+    width:95%;
+    padding:15px;
+    margin:30px auto;
+  }
+
+  .meeting-form{
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  .meeting-list{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .calendar-container{
+    overflow-x:auto;
+  }
+
+  .calendar-container .rbc-calendar{
+    min-width:800px;
+  }
+
+}
+
+/* ===========================
+   Mobile (768px and below)
+=========================== */
+
+@media (max-width:768px){
+
+  .meeting-page{
+    width:95%;
+    padding:10px;
+  }
+
+  .meeting-page h2{
+    font-size:26px;
+    text-align:center;
+  }
+
+  .meeting-form{
+    padding:18px;
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  .meeting-form input,
+  .meeting-form select,
+  .meeting-form button{
+    font-size:15px;
+  }
+
+  .meeting-list{
+    grid-template-columns:1fr;
+  }
+
+  .meeting-card{
+    padding:18px;
+  }
+
+  .meeting-card h3{
+    font-size:20px;
+  }
+
+  .meeting-actions{
+    flex-direction:column;
+  }
+
+  .meeting-actions button{
+    width:100%;
+  }
+
+  .schedule-heading{
+    text-align:center;
+    font-size:24px;
+  }
+
+  .calendar-container{
+    padding:10px;
+    overflow-x:auto;
+  }
+
+  /* Calendar becomes horizontally scrollable */
+  .calendar-container .rbc-calendar{
+    min-width:700px;
+    height:500px !important;
+  }
+
+}
+
+/* ===========================
+   Small Phones (480px and below)
+=========================== */
+
+@media (max-width:480px){
+
+  .meeting-page{
+    width:100%;
+    padding:8px;
+  }
+
+  .meeting-form{
+    padding:15px;
+    border-radius:10px;
+  }
+
+  .meeting-form input,
+  .meeting-form select{
+    padding:10px;
+    font-size:14px;
+  }
+
+  .meeting-form button{
+    padding:12px;
+    font-size:15px;
+  }
+
+  .meeting-card{
+    padding:15px;
+  }
+
+  .meeting-card h3{
+    font-size:18px;
+  }
+
+  .meeting-card p{
+    font-size:14px;
+  }
+
+  .schedule-heading{
+    font-size:22px;
+  }
+
+  .calendar-container{
+    padding:8px;
+  }
+
+  .calendar-container .rbc-calendar{
+    min-width:650px;
+    height:450px !important;
+  }
+
+}
+.shop-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: black;
+
+  /* your existing button styles */
+}
+.mobile-cart-link {
+  position: relative;
+  color: #333;
+  font-size: 22px;
+  text-decoration: none;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #e53935;
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
